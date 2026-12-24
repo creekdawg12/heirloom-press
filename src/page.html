@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heirloom Press</title>
+<!--claude-->
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Heirloom Press turns a portrait photo into linocut style art for a leather stamp. Load a photo, remove the background, tune the black, choose 1 to 4 stamp heights for darker and lighter tones, and see it pressed into leather. Saves a PNG, SVG or STL stamp plate, plus a small heights test stamp. Portraits are saved to open on another device. A photo to stamp, linocut or stencil maker with a cream, green and rust workshop look.">
+<!--/claude-->
+<!--site-->
+<meta name="description" content="Turn a portrait photo into linocut style art for a leather stamp, and save it as a print-ready STL.">
+<meta property="og:title" content="Heirloom Press">
+<meta property="og:description" content="Turn a portrait photo into linocut style art for a leather stamp, and save it as a print-ready STL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://creekdawg12.github.io/heirloom-press/">
+<meta property="og:image" content="https://creekdawg12.github.io/heirloom-press/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="Heirloom Press">
+<meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1814" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d6a068'/%3E%3Cg fill='%234a2919'%3E%3Cpath d='M11 11.200c.1-2.500.5-4.700 1.300-5.500 1.300-1.300 6.100-1.300 7.400 0 .8.8 1.200 3 1.300 5.500 2.700.4 4.500 1.100 4.500 1.900 0 1.300-4.300 2.100-9.500 2.100s-9.500-.8-9.500-2.100c0-.8 1.800-1.500 4.500-1.900z'/%3E%3Cpath d='M11.500 16.300c1.400.2 2.900.3 4.500.3s3.100-.1 4.500-.3c0 2.900-1 4.900-2.500 6v1.500c4.200.7 7.200 2.700 8.200 5.700H5.800c1-3 4-5 8.200-5.700v-1.500c-1.500-1.100-2.500-3.100-2.500-6z'/%3E%3C/g%3E%3C/svg%3E">
+<!--/site-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light;--page:#f4f1e8;--card:#fefdf8;--ink:#25241f;--mute:#5d594f;--line:#d3cebf;--green:#293d34;--rust:#8e472b;--word:#83401f;--track:#dedacd;--stage:#dbd8ce;--dot:#bcb8a9;--knob:#ffffff}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;
+--page:light-dark(#f4f1e8,#1a1814);--card:light-dark(#fefdf8,#25221c);--ink:light-dark(#25241f,#f1ebdd);--mute:light-dark(#5d594f,#b5ad9c);--line:light-dark(#d3cebf,#403b32);
+--green:light-dark(#293d34,#4d6f5f);--rust:light-dark(#8e472b,#a9552f);--word:light-dark(#83401f,#e5a07c);--track:light-dark(#dedacd,#48433a);--stage:light-dark(#dbd8ce,#12110e);
+--dot:light-dark(#bcb8a9,#35312a);--knob:light-dark(#ffffff,#f3ede0)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"IM Fell English",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;margin:0}
+button,select,input,summary{font:inherit;color:inherit}
+button,select,.btn,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible,.btn:focus-within{outline:3px solid var(--word);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:auto;padding-inline:14px}
+.b{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600}
+.b[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.b:disabled{opacity:.45;cursor:default}
+.go{background:var(--rust);border-color:var(--rust);color:#fff}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+h1{font-size:clamp(28px,7.4vw,38px);letter-spacing:-.01em}h1 i{color:var(--word)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.btn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.btn input::file-selector-button{cursor:pointer}
+main{display:grid;gap:14px;padding-block:14px 26px}
+@media(min-width:880px){main{grid-template-columns:minmax(0,1fr) 392px;gap:28px;align-items:start;padding-block:22px 40px}.work{position:sticky;top:16px}}
+.bar{display:flex;gap:7px;align-items:center;margin-bottom:12px}.bar .b{padding-inline:clamp(8px,2.9vw,16px)}.bar .link{margin-left:auto}
+.stage{position:relative;padding:14px 14px 0;border-radius:14px;background:var(--stage) radial-gradient(var(--dot) 1px,transparent 1.4px) 5px 5px/10px 10px}
+.stage canvas{display:block;width:100%;aspect-ratio:1;border-radius:1.6%;box-shadow:0 10px 26px -8px #0009,0 1px 3px #0005;touch-action:none;cursor:grab;background:#d69f66;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(min-width:880px){.stage{max-width:calc(100vh - 336px);min-width:360px;margin-inline:auto}}
+.stage.brush canvas{cursor:crosshair}
+.cap{min-height:58px;padding-top:6px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;color:var(--mute);text-align:center}
+.sw{width:40px;height:40px;border:0;padding:6px;background:none;border-radius:50%}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px #0003,inset 0 -5px 8px #0003}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.busy{position:absolute;left:14px;right:14px;top:14px;height:3px;overflow:hidden;border-radius:3px;opacity:0;transition:opacity .15s}
+.busy.on{opacity:1}.busy::after{content:"";display:block;width:35%;height:100%;background:var(--rust);animation:run 1s linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+#fit{position:absolute;right:22px;top:22px;min-height:40px;padding:6px 12px;font-size:14px}
+.hint{margin:10px 4px;font-size:15px;color:var(--mute);text-align:center;text-wrap:balance}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tools .b{padding-inline:4px}
+.cap .t{background:var(--stage);padding:2px 9px;border-radius:7px}
+.cutrow{display:flex;gap:7px;margin-top:7px}.cutrow .b{flex:1.7 1 0;padding-inline:8px}.cutrow #fix{flex-grow:1}
+@media(max-width:352px){h1{font-size:23px}.bar{gap:5px}.bar .b{padding-inline:6px}.bar .b,.bar .link,.tools .b{font-size:14px}.hint{font-size:14px}}
+</style>
+<header><div class="wrap">
+  <h1>Heirloom <i>Press</i></h1>
+  <span class="b go btn"><span aria-hidden="true">+</span> Load photo<input type="file" id="file" accept="image/*" aria-label="Load photo"></span>
+</div></header>
+
+<main class="wrap">
+<section class="work" aria-label="Preview">
+  <div class="bar" id="views">
+    <button class="b" data-v="photo">Original</button><button class="b" data-v="ink">Ink</button><button class="b" data-v="leather">Leather</button><button class="b" data-v="stamp">Stamp</button>
+    <button class="link" id="reset">Reset</button>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="view" width="1080" height="1080" tabindex="0" role="img" aria-label="Preview of the stamp art. Arrow keys move the photo, plus and minus zoom."></canvas>
+    <div class="busy" id="busy"></div>
+    <button class="b" id="fit" hidden>Fit</button>
+    <div class="cap" id="cap"></div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="tools" id="tools">
+    <button class="b" data-t="move">Move</button><button class="b" data-t="erase">Erase</button><button class="b" data-t="paint">Paint ink</button><button class="b" id="undo" disabled>Undo</button>
+  </div>
+  <div class="cutrow"><button class="b" id="cut" aria-pressed="false">Remove background</button><button class="b" id="fix" hidden>Fix edges</button></div>
+  <div class="row" id="brushrow" hidden><div class="pick" id="inks" hidden></div></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}h2{font-size:27px}
+.head output{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+#name{width:100%;margin:4px 0 8px;padding:8px 0;min-height:44px;border:0;border-bottom:1px dashed var(--line);border-radius:0;background:none;color:var(--word);font-size:16px}
+select{width:100%;min-height:48px;padding:8px 40px 8px 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 20px center/6.5px 6.5px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 14px center/6.5px 6.5px no-repeat var(--card)}
+.row{padding-top:12px}.row label,.row .lab{display:flex;justify-content:space-between;gap:12px;font-weight:600}.row output{color:var(--word);font-variant-numeric:tabular-nums;font-weight:400}
+input[type=range]{--p:50%;appearance:none;-webkit-appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--rust) var(--p),var(--track) var(--p))}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--rust) var(--p),var(--track) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--knob);border:1px solid #0002;box-shadow:0 1px 5px #0005}
+input[type=range]::-moz-range-thumb{width:27px;height:27px;border-radius:50%;background:var(--knob);border:1px solid #0002;box-shadow:0 1px 5px #0005}
+.more{border-top:1px solid var(--line);margin-top:12px}.more+.more{margin-top:0}
+.more>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:50px;font-weight:600;list-style:none}.more>summary::-webkit-details-marker{display:none}
+.more>summary span{font-weight:400;color:var(--mute);font-size:14px;text-align:right}
+.more>summary::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.more[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.more>div{padding-bottom:16px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nums label{font-size:14px;color:var(--mute)}
+.nums input{display:block;width:100%;min-height:46px;margin-top:3px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--page);font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sub{margin:18px 0 6px;font-size:16px;font-weight:600}
+#test{position:relative;margin:12px 0;border-radius:8px;overflow:hidden;background:#d69f66;box-shadow:0 6px 16px -7px #0009,0 1px 3px #0005;aspect-ratio:840/517}
+#test canvas{display:block;width:100%;height:100%}
+#test button{position:absolute;border:0;padding:0;background:none;border-radius:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#test button[aria-pressed=true]{box-shadow:0 0 0 2.5px #fffdf6,0 0 0 4px #293d34}
+.lev+.more{border-top:0;margin-top:2px}
+#where{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:-2px 0 10px;font-size:14px;color:var(--mute)}#where .link{padding:4px 0;min-height:40px;font-size:14px}
+.lab span{white-space:nowrap}.lev{padding-block:14px 2px}.lev .tools{margin-top:8px}#inks{margin:0 0 6px}
+.pick{display:flex;gap:7px;align-items:center;margin-top:14px;flex-wrap:wrap}.pick>span{margin-right:auto;font-weight:600}
+.tick{display:flex;gap:11px;align-items:center;min-height:48px;margin-top:6px;font-weight:600}.tick input{width:22px;height:22px;accent-color:var(--rust);flex:none}.tick small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.fact{margin:8px 0 0;font-size:15px;color:var(--mute)}.fact b{color:var(--ink);font-variant-numeric:tabular-nums}
+.save{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;border-top:1px solid var(--line);padding-top:16px}.save .b{min-height:50px}.save .b:last-child{grid-column:1/-1}
+.samples{display:flex;gap:16px;flex-wrap:wrap}
+#shelf{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px;margin-top:10px}
+#list>div{position:relative}#list .pic{display:block;width:100%;padding:0;border:0;background:none;text-align:left;border-radius:9px}
+#list img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:var(--stage)}#list .pic[aria-current=true] img{outline:3px solid var(--word);outline-offset:2px}
+#list .pic span{display:block;margin-top:5px;font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .del{position:absolute;top:0;right:0;min-width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}#list .del b{min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#000b;color:#fff;font-size:14px;line-height:26px;text-align:center}
+</style>
+<section class="card" aria-label="Print settings">
+  <div class="head"><h2>Print settings</h2><output id="size">92 mm</output></div>
+  <input id="name" aria-label="Portrait name, used for file names" maxlength="60" autocomplete="off" spellcheck="false">
+  <div id="where" hidden><span></span><button class="link" id="resave" hidden></button></div>
+  <select id="style" aria-label="Style"></select>
+  <div class="row lev"><div class="lab"><span id="levlab">Stamp heights</span><output id="levelnote"></output></div><div class="tools" id="levels" role="group" aria-labelledby="levlab"><button class="b" data-k="1">1</button><button class="b" data-k="2">2</button><button class="b" data-k="3">3</button><button class="b" data-k="4">4</button></div></div>
+  <details class="more" id="hbox"><summary>Heights and test <span id="hsum"></span></summary><div>
+    <div class="nums" id="hnums"></div>
+    <p class="fact">In mm above the base. Taller presses deeper and comes out darker.</p>
+    <p class="sub">Test on a scrap first</p>
+    <p class="fact">This small stamp presses six heights at once. It fits a scrap about 2 by 1¼ inches. Each height shows twice, so if a pair does not match, the press was not level.</p>
+    <div id="test"><canvas id="testpic" width="840" height="517" role="img" aria-label="The heights test pressed into leather: two rows of six patches, each marked with its height"></canvas></div>
+    <p class="fact">After you press it, tap the ones that look right here, up to four, and the stamp will use those heights.</p>
+    <button class="b" id="teststl" style="width:100%;margin-top:12px">Heights test STL</button>
+    <p class="fact" id="force"></p>
+  </div></details>
+  <div id="main4"></div>
+  <details class="more"><summary>More controls</summary><div>
+    <div id="more4"></div>
+    <div class="row"><label for="frame">Frame</label><select id="frame"><option value="square">None, square art</option><option value="border">Square border</option><option value="round">Round border</option><option value="oval">Oval border</option></select></div>
+    <label class="tick" id="clearrow"><input type="checkbox" id="clear" checked><span>Keep a plain background clear<small>Turn off if light shading is missing from the face.</small></span></label>
+  </div></details>
+  <details class="more" id="platebox"><summary>Stamp plate <span id="platesum"></span></summary><div>
+    <div class="nums" id="nums"></div>
+    <div class="pick" id="nozzle"><span>Nozzle</span><button class="b" data-n="0.4">0.4 mm</button><button class="b" data-n="0.2">0.2 mm</button></div>
+    <label class="tick"><input type="checkbox" id="mirror" checked><span>Mirror the stamp files<small>On for leather. Off for a CNC inlay or wall art.</small></span></label>
+    <p class="fact">Raised area the press has to push: <b id="area"></b></p>
+  </div></details>
+  <div class="save"><button class="b go" id="png">Leather PNG</button><button class="b" id="svg">Stamp SVG</button><button class="b" id="stl">Stamp plate STL</button></div>
+  <p class="fact" id="note"></p>
+  <div class="samples"><button class="link" id="s1">Sample portrait</button><button class="link" id="s2">Sample drawing</button></div>
+  <div id="shelf" hidden><p class="sub">Your portraits</p><div id="list"></div></div>
+</section>
+</main>
+
+<style>
+.help{padding-bottom:30px}.help details{border-top:1px solid var(--line)}.help details:last-child{border-bottom:1px solid var(--line)}
+.help summary{padding:15px 0;font-weight:600;min-height:44px}.help p,.help li{max-width:68ch}.help ul,.help ol{padding-left:22px;margin:0 0 14px}.help li{margin-bottom:7px}.help p{margin:0 0 12px}
+.copy{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 16px;max-width:70ch}.copy p{margin:0 0 10px}
+footer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:0 14px 28px;font-size:14px;color:var(--mute)}
+#mini{position:fixed;z-index:8;top:10px;right:10px;width:min(38vw,170px);aspect-ratio:1;border-radius:10px;border:3px solid var(--card);box-shadow:0 8px 22px #0007;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .18s,transform .18s}
+#mini.on{opacity:1;pointer-events:auto;transform:none}@media(min-width:880px){#mini{display:none}}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;max-width:min(92vw,460px);padding:12px 18px;border-radius:12px;background:light-dark(#25241f,#f1ebdd);color:light-dark(#fff,#1a1814);font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px #0006;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#news{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,520px);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px #0007;z-index:8}#news span{flex:1 1 190px}
+</style>
+<section class="help wrap" aria-label="Help">
+  <details><summary>How do I get the hand-drawn look?</summary>
+    <ul>
+      <li>Start with <b>Classic linocut</b> or <b>Engraved</b>, then raise Shading cuts under More controls. The cuts follow the light across the face.</li>
+      <li>Photos with strong light from one side convert best. Fill the frame with the head and shoulders.</li>
+      <li>Busy background? Tap <b>Remove background</b> to keep only the person. <b>Fix edges</b> shows what was removed, so you can brush parts back in or take more away.</li>
+      <li>If it struggles with a photo, the iPhone Photos app may do better. Touch and hold the person there, tap Share, then Save Image, and load that copy.</li>
+      <li>Use Erase for stray marks. One tap removes a whole mark.</li>
+    </ul>
+    <p>For a true redraw, give your photo and this prompt to an AI that makes images, then load what it draws and choose <b>Trace artwork</b>.</p>
+    <div class="copy"><p id="prompt">Redraw this photo as a high contrast black and white linocut portrait. Use solid black shapes, clean white cuts and a few tapered hatch lines in the shadows. Plain white background, no gray, no text, no border. Keep the face, clothing and pose exactly as they are in the photo.</p><button class="b" id="copy">Copy prompt</button></div>
+  </details>
+  <details><summary>When should I use 2 to 4 heights?</summary>
+    <ul>
+      <li>Use them when a face needs more modeling than solid black gives. The tallest areas press deepest and come out darkest. Lower ones press less and stay lighter.</li>
+      <li>Three heights suit most portraits. <b>Light shading</b> sets how far the lighter tones spread.</li>
+      <li>Use damp vegetable tanned leather about 3 mm thick or more, and press until the lowest height leaves a mark. More heights cover more area, so they take more force.</li>
+      <li>Want more contrast between tones? Antique gel settles into stamped areas and darkens them. Try it on a scrap first.</li>
+      <li>Not sure which heights to use? Print the small stamp under <b>Heights and test</b> and press it on a scrap of the same leather, just as damp as the real piece will be.</li>
+      <li>Keep heights to whole print layers. With 0.1 mm layers, any height in tenths works.</li>
+    </ul>
+  </details>
+<!--claude-->
+  <details id="pchelp" hidden><summary>How do I get the STL onto my PC?</summary>
+    <ol>
+      <li>Load the photo on your phone and adjust it. It saves by itself.</li>
+      <li>On the PC, open this same page signed in to the same Claude account. Your newest portrait opens there.</li>
+      <li>Tap <b>Stamp plate STL</b> on the PC and open the file in Bambu Studio.</li>
+    </ol>
+    <p>Older portraits are under Your portraits, at the end of the settings. Changes you make on one device show up on the other.</p>
+  </details>
+<!--/claude-->
+<!--site-->
+  <details id="pchelp"><summary>How do I get the STL onto my PC?</summary>
+    <p>Portraits stay on the device that made them. Open this page on the PC and load the photo there, or tap <b>Stamp plate STL</b> on the phone and send yourself the saved file. On an iPhone it is in the Files app, under Downloads.</p>
+  </details>
+<!--/site-->
+  <details><summary>Make a replacement for the 100 mm plate</summary>
+    <ol>
+      <li>Measure your current plate. Under Stamp plate, enter its size and set the base thickness to match.</li>
+      <li>Save the STL and open it in Bambu Studio. It is in millimeters, art side up, and needs no supports.</li>
+      <li>Pick the nozzle you will print with before you save. Lines too thin for it are widened so they are not lost.</li>
+      <li>Print in PLA or PETG with 0.1 mm layers. Use at least 4 walls and 50% infill so the plate stays flat under load.</li>
+      <li>Dampen vegetable tanned leather, press with firm even force for about 10 minutes, and try a scrap first.</li>
+    </ol>
+    <p>The art looks backwards on the plate. That is what makes it read the right way in the leather.</p>
+  </details>
+</section>
+<!--claude-->
+<footer><span id="foot">Photos are processed on this device.</span><span>Background removal uses MediaPipe by Google (Apache 2.0).</span><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></footer>
+<!--/claude-->
+<!--site-->
+<footer><span id="foot">Photos stay on this device. Nothing is uploaded.</span><span>Background removal uses MediaPipe by Google (Apache 2.0).</span></footer>
+<!--/site-->
+<canvas id="mini" width="480" height="480" aria-hidden="true"></canvas>
+<div id="news" role="status" hidden><span></span><button class="b go" id="newsgo">Open</button><button class="b" id="newsno">Not now</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="text/plain" id="worker">/*WORKER*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
