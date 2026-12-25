@@ -28,9 +28,12 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 ```
 
-## Sample portrait
+## Sample portraits
 
-The person in the sample is made up. The head was built from the MPFB2 base mesh for Blender, which is released as CC0.
+The people in the samples are made up.
+
+- **Suit** (`assets/suit.jpg`): picture `male/512/47.jpg` from [Faker Assets for Person Portraits](https://github.com/faker-js/assets-person-portrait), released as CC0. An image model, Stable Diffusion 3, made it. Changed here: black and white, a plain backdrop, and the look of an old print.
+- **Hat** (`assets/hat.jpg`): a 3D scene. The head was built from the MPFB2 base mesh for Blender, which is released as CC0.
 
 ## IM Fell English
 

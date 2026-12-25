@@ -39,7 +39,8 @@ worker = (
 )
 assert "</script" not in worker.lower()
 samples = (
-    "const SAMPLE = {\n  portrait: '" + data_uri("assets/portrait.jpg", "image/jpeg")
+    "const SAMPLE = {\n  suit: '" + data_uri("assets/suit.jpg", "image/jpeg")
+    + "',\n  hat: '" + data_uri("assets/hat.jpg", "image/jpeg")
     + "',\n  drawing: '" + data_uri("assets/drawing.png", "image/png") + "'\n};"
 )
 page = text("src/page.html")

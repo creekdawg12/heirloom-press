@@ -29,7 +29,7 @@ const PAPER = [251, 249, 241], INK = [30, 28, 25], N = 1080, FULL = 1000;
 let S = { style: 'lino', levels: 1, zoom: 100, cx: 0.5, cy: 0.5, rot: 0, cover: null, light: null, clear: true, frame: 'square', ops: [], cut: false, mops: [] };   // ops are touch-ups to the ink, mops to the cutout
 const pick = k => { const { contrast, smooth, line, hatch, specks } = STYLES[k]; return { contrast, smooth, line, hatch, specks }; };
 Object.assign(S, pick('lino'));
-let prefs = { view: 'leather', leather: 'natural', art: 92, plate: 100, base: 3, relief: 1.5, step: 0.4, corner: 1, nozzle: 0.4, mirror: true, name: '', kind: 'portrait', hs: null, id: '', at: 0, seen: 0, sent: false };   // at: last change here. seen: the saved copy this one started from
+let prefs = { view: 'leather', leather: 'natural', art: 92, plate: 100, base: 3, relief: 1.5, step: 0.4, corner: 1, nozzle: 0.4, mirror: true, name: '', kind: 'suit', hs: null, id: '', at: 0, seen: 0, sent: false };   // at: last change here. seen: the saved copy this one started from
 let photo = null, photoId = 0, tool = 'move', brush = 5, C = null, H = [], owed = false;
 let ask = 0, memo = {}, inkAt = 0, carry = null, lastAuto = null;      // ask counts requests for automatic tones, memo keeps the tones used at each number of heights
 const auto = keep => { S.cover = S.light = null; carry = keep || null; ask++; };
@@ -339,7 +339,7 @@ function sync() {
   if (document.activeElement !== $('name')) $('name').value = prefs.name;
   $('png').textContent = { photo: 'Leather PNG', ink: 'Ink PNG', leather: 'Leather PNG', stamp: 'Plate PNG' }[prefs.view];
   $('note').textContent = K > 1 ? 'Leather colors are simulated. The STL has a flat step for each height, and the SVG keeps each height in its own group.' : prefs.view === 'ink' ? 'The PNG and SVG are pure black artwork.' : 'Leather colors are simulated. The SVG and STL use the black artwork.';
-  const t = x => `<span class="t">${x}</span>`, cap = { photo: t(fixing ? 'Only the solid part is stamped' : prefs.kind === 'portrait' ? 'Sample photo, made by computer' : 'Your photo, cropped to the art'), ink: t(tool === 'move' ? (K > 1 ? 'Darker is taller on the plate' : 'Black is what the plate raises') : 'Pinch the picture to work up close'), stamp: t(prefs.mirror ? 'Backwards on purpose, so the leather reads right' : 'Not mirrored. Turn mirroring on for leather.'), leather: Object.entries(LEATHER).map(([k, l]) => `<button class="sw" data-l="${k}" aria-pressed="${k === prefs.leather}" aria-label="${l[0]} leather" title="${l[0]}"><span style="background:${css(l[1])}"></span></button>`).join('') }[prefs.view];
+  const t = x => `<span class="t">${x}</span>`, cap = { photo: t(fixing ? 'Only the solid part is stamped' : prefs.kind !== 'own' ? `Sample ${prefs.kind === 'drawing' ? 'drawing' : 'photo'}, made by computer` : 'Your photo, cropped to the art'), ink: t(tool === 'move' ? (K > 1 ? 'Darker is taller on the plate' : 'Black is what the plate raises') : 'Pinch the picture to work up close'), stamp: t(prefs.mirror ? 'Backwards on purpose, so the leather reads right' : 'Not mirrored. Turn mirroring on for leather.'), leather: Object.entries(LEATHER).map(([k, l]) => `<button class="sw" data-l="${k}" aria-pressed="${k === prefs.leather}" aria-label="${l[0]} leather" title="${l[0]}"><span style="background:${css(l[1])}"></span></button>`).join('') }[prefs.view];
   if (cap !== capNow) { const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.l : ''; $('cap').innerHTML = capNow = cap; if (f) { const b = $('cap').querySelector(`[data-l="${f}"]`); if (b) b.focus(); } }
 }
 
@@ -441,8 +441,10 @@ $('file').addEventListener('change', e => { open(e.target.files[0]); e.target.va
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); const f = [...(e.dataTransfer ? e.dataTransfer.files : [])].find(f => f.type.startsWith('image/')); if (f) open(f); });
 addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); open(f); } });
-const sample = async (k, back) => { setPhoto(await decode(SAMPLE[k]), back && back.prefs && back.prefs.name || (k === 'portrait' ? 'Sample portrait' : 'Sample drawing'), k, back); keep(); };
-for (const [b, k] of [['s1', 'portrait'], ['s2', 'drawing']]) $(b).addEventListener('click', async () => { if (pushT) push(); opening++; touched = true; await sample(k); say(''); shelf(); scrollTo({ top: 0, behavior: 'smooth' }); });
+// The first one shows when there is no portrait to open. Until Dec 24, 2026 that was the man in the hat, saved as 'portrait'. A device that still has that saved opens the new one.
+const NAMES = { suit: 'Sample portrait', hat: 'Sample portrait with hat', drawing: 'Sample drawing' };
+const sample = async (k, back) => { setPhoto(await decode(SAMPLE[k]), back && back.prefs && back.prefs.name || NAMES[k], k, back); keep(); };
+for (const [b, k] of [['s1', 'suit'], ['s2', 'hat'], ['s3', 'drawing']]) $(b).addEventListener('click', async () => { if (pushT) push(); opening++; touched = true; await sample(k); say(''); shelf(); scrollTo({ top: 0, behavior: 'smooth' }); });
 
 // ------------------------------------------------ files out
 const saver = window.claude && claude.use ? claude.use('downloads').catch(() => null) : null;
@@ -580,12 +582,12 @@ async function boot(d) {
       }
     }
     if (!live && window.claude && claude.use && !photo) {              // on a new device, wait a moment for the saved portraits before showing the sample
-      $('cap').innerHTML = capNow = '<span class="t">Looking for your portraits…</span>'; $('busy').classList.add('on'); await Promise.race([firstLook, wait(3000)]); $('busy').classList.remove('on'); prefs.kind = 'portrait';
+      $('cap').innerHTML = capNow = '<span class="t">Looking for your portraits…</span>'; $('busy').classList.add('on'); await Promise.race([firstLook, wait(3000)]); $('busy').classList.remove('on'); prefs.kind = 'suit';
       if (!photo && looked && saved.length) { for (const d of saved) known.add(d.id); follow.ran = true; if (await openSaved(saved[0])) { booted = true; return; } }
     }
     if (!photo && o && o.prefs && SAMPLE[o.prefs.kind]) { await sample(o.prefs.kind, o); booted = true; follow(); return; }
   } catch (_) { }
-  if (!photo) await sample('portrait'); booted = true; follow();
+  if (!photo) await sample('suit'); booted = true; follow();
 }
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }

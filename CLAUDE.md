@@ -6,7 +6,7 @@ Heirloom Press, live at https://creekdawg12.github.io/heirloom-press/. Read `REA
 
 - **Edit `src/`, never `index.html`.** `index.html` is built. Run `python3 build.py` and commit both.
 - **One source, two builds.** `python3 build.py claude` writes `claude.html`, the copy that runs as a Claude artifact. There, portraits are saved with the page and open on the owner's other devices. The public site has no accounts and saves nothing off the device. In `src/page.html`, lines between `<!--site-->` and `<!--/site-->` go only into the site, and lines between `<!--claude-->` and `<!--/claude-->` only into the artifact. `src/app.js` is shared: everything that needs an account checks for `window.claude` first. `claude.html` is not committed.
-- **No people's photos in this repo.** The only faces allowed are the made-up sample and art made from it.
+- **No people's photos in this repo.** The only faces allowed are the made-up samples and art made from them.
 - **Saved work must keep opening.** Browsers hold the last portrait in the IndexedDB database `heirloom-press`, store `k`, keys `state` and `photo`. Keep those names and the field names in `S` and `prefs`, or convert old ones.
 - **Writing style:** no em dashes, plain words, short sentences.
 - **A push to `main` is a release.** GitHub Pages serves the branch as it is, so test first.

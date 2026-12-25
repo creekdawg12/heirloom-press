@@ -132,7 +132,7 @@ input[type=range]::-moz-range-thumb{width:27px;height:27px;border-radius:50%;bac
 .tick{display:flex;gap:11px;align-items:center;min-height:48px;margin-top:6px;font-weight:600}.tick input{width:22px;height:22px;accent-color:var(--rust);flex:none}.tick small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
 .fact{margin:8px 0 0;font-size:15px;color:var(--mute)}.fact b{color:var(--ink);font-variant-numeric:tabular-nums}
 .save{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;border-top:1px solid var(--line);padding-top:16px}.save .b{min-height:50px}.save .b:last-child{grid-column:1/-1}
-.samples{display:flex;gap:16px;flex-wrap:wrap}
+.samples{display:flex;gap:0 14px;flex-wrap:wrap;align-items:center}.samples span{font-size:15px;color:var(--mute)}
 #shelf{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px;margin-top:10px}
 #list>div{position:relative}#list .pic{display:block;width:100%;padding:0;border:0;background:none;text-align:left;border-radius:9px}
 #list img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:var(--stage)}#list .pic[aria-current=true] img{outline:3px solid var(--word);outline-offset:2px}
@@ -169,7 +169,7 @@ input[type=range]::-moz-range-thumb{width:27px;height:27px;border-radius:50%;bac
   </div></details>
   <div class="save"><button class="b go" id="png">Leather PNG</button><button class="b" id="svg">Stamp SVG</button><button class="b" id="stl">Stamp plate STL</button></div>
   <p class="fact" id="note"></p>
-  <div class="samples"><button class="link" id="s1">Sample portrait</button><button class="link" id="s2">Sample drawing</button></div>
+  <div class="samples" role="group" aria-label="Samples"><span>Samples</span><button class="link" id="s1">Suit</button><button class="link" id="s2">Hat</button><button class="link" id="s3">Drawing</button></div>
   <div id="shelf" hidden><p class="sub">Your portraits</p><div id="list"></div></div>
 </section>
 </main>

@@ -50,8 +50,8 @@ It needs Python 3 and nothing else. GitHub Pages serves the `main` branch as it 
 | `src/vector.js` | Outlines, SVG, STL and the heights test stamp |
 | `src/render.js` | The leather, stamp and ink pictures |
 | `src/worker.js` | Runs the slow steps in the background |
-| `assets/` | The two samples and the weights for the person finder |
+| `assets/` | The samples and the weights for the person finder |
 
-The sample portrait is not a real person. It was made on a computer.
+The two men in the sample portraits are not real people. Both were made on a computer.
 
 See `THIRD-PARTY.md` for the work this builds on.
